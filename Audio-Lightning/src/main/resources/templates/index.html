@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Главная')}"></head>
+<body class="home-page">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main home-main">
+    <section class="home-hero">
+        <div class="home-copy">
+            <p class="home-kicker">Audio Lightning</p>
+            <h1>Личная аудиотека с молниеносным вайбом</h1>
+            <p class="lead">Загружайте треки, храните их в защищённой коллекции и запускайте воспроизведение прямо в браузере.</p>
+            <div class="home-actions">
+                <a sec:authorize="isAnonymous()" class="btn home-primary-btn btn-lg" th:href="@{/register}">Создать аккаунт</a>
+                <a sec:authorize="isAnonymous()" class="btn home-ghost-btn btn-lg" th:href="@{/login}">Войти</a>
+                <a sec:authorize="isAuthenticated()" class="btn home-primary-btn btn-lg" th:href="@{/audio}">Открыть аудиотеку</a>
+            </div>
+            <div class="home-metrics" aria-label="Возможности платформы">
+                <div>
+                    <strong>50 МБ</strong>
+                    <span>лимит файла</span>
+                </div>
+                <div>
+                    <strong>4</strong>
+                    <span>аудиоформата</span>
+                </div>
+                <div>
+                    <strong>Private</strong>
+                    <span>доступ по владельцу</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-visual" aria-label="Neon из Valorant как визуальный акцент Audio Lightning">
+            <img th:src="@{/img/neon-valorant.avif}" alt="Neon из Valorant">
+        </div>
+    </section>
+
+    <section class="home-feature-grid" aria-label="Возможности">
+        <article>
+            <h2>Загрузка</h2>
+            <p>Поддерживаются MP3, WAV, OGG и M4A до 50 МБ.</p>
+        </article>
+        <article>
+            <h2>Доступ</h2>
+            <p>Каждый пользователь видит и редактирует только свои записи.</p>
+        </article>
+        <article>
+            <h2>Прослушивание</h2>
+            <p>Прослушивание идёт через защищённый endpoint и HTML5 audio.</p>
+        </article>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
